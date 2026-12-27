@@ -1345,7 +1345,7 @@ window.fs={db:getFirestore(app),doc,setDoc,getDoc,updateDoc,onSnapshot};
 let xp=+localStorage.getItem('kemoXP')||0;
 function drawXP(){let lv=Math.floor(xp/100)+1,p=xp%100;document.getElementById('xpLevel').textContent='⭐ مستوى '+lv;document.getElementById('xpFill').style.width=p+'%';document.getElementById('xpText').textContent=p+' / 100 XP';}
 window.addXP=function(n){let old=Math.floor(xp/100);xp+=n;localStorage.setItem('kemoXP',xp);drawXP();if(Math.floor(xp/100)>old)alert('🎉 ليفل أب! وصلت مستوى '+(Math.floor(xp/100)+1));};
-let xpDone=false;setInterval(()=>{let t=document.body.innerText,m=t.match(/نتيجتك\s*(\d+)\s*من\s*(\d+)/);if(t.includes('خلص الدور')&&m&&!xpDone){xpDone=true;addXP(+m[1]*2>=+m[2]?30:15);}if(!t.includes('خلص الدور'))xpDone=false;},500);
+let xpDone=false;setInterval(()=>{let t=document.body.innerText,m=t.match(/نتيجتك[^\d]*(\d+)\s*من\s*(\d+)/);if(t.includes('خلص الدور')&&m&&!xpDone){xpDone=true;addXP(+m[1]*2>=+m[2]?30:15);}if(!t.includes('خلص الدور'))xpDone=false;},500);
 drawXP();
 </script>
 </body>
