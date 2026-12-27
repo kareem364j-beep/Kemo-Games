@@ -1335,6 +1335,19 @@ menu();
   import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 window.fs={db:getFirestore(app),doc,setDoc,getDoc,updateDoc,onSnapshot};
 </script>
+<div id="xpBar" style="position:fixed;top:0;right:0;left:0;z-index:9999;background:#0b1224;padding:8px 14px;color:#fff;font-family:Arial;display:flex;align-items:center;gap:10px;direction:rtl">
+<span id="xpLevel" style="font-weight:bold;color:#55a6ff;white-space:nowrap">⭐ مستوى 1</span>
+<div style="flex:1;background:#263650;border-radius:20px;height:14px;overflow:hidden"><div id="xpFill" style="height:100%;width:0%;background:linear-gradient(90deg,#2479db,#55ffcc);border-radius:20px;transition:width .5s"></div></div>
+<span id="xpText" style="white-space:nowrap;font-size:13px">0 / 100 XP</span>
+</div>
+<div style="height:38px"></div>
+<script>
+let xp=+localStorage.getItem('kemoXP')||0;
+function drawXP(){let lv=Math.floor(xp/100)+1,p=xp%100;document.getElementById('xpLevel').textContent='⭐ مستوى '+lv;document.getElementById('xpFill').style.width=p+'%';document.getElementById('xpText').textContent=p+' / 100 XP';}
+window.addXP=function(n){let old=Math.floor(xp/100);xp+=n;localStorage.setItem('kemoXP',xp);drawXP();if(Math.floor(xp/100)>old)alert('🎉 ليفل أب! وصلت مستوى '+(Math.floor(xp/100)+1));};
+document.addEventListener('click',e=>{if(e.target.closest('button'))addXP(10);});
+drawXP();
+</script>
 </body>
 <div class="auth-buttons">
     <a href="login.html">تسجيل الدخول</a>
