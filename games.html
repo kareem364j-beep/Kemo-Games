@@ -1,34 +1,36 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لعبة الكورة</title>
+<meta name="theme-color" content="#050510">
+<title>KEMO GAMES - لعبة الكورة</title>
+
 <style>
-  * {
+:root {
+  --bg: #050510;
+  --card: rgba(18, 19, 43, .88);
+  --purple: #a855f7;
+  --cyan: #22d3ee;
+  --text: #f8fafc;
+  --muted: #a5b4c8;
+}
+
+* {
   box-sizing: border-box;
 }
 
-:root {
-  --bg: #070914;
-  --card: #111629;
-  --blue: #2563eb;
-  --cyan: #22d3ee;
-  --purple: #8b5cf6;
-  --text: #f8fafc;
-  --muted: #9ca3af;
-}
-
 body {
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: var(--text);
   margin: 0;
-  padding: 25px 15px;
+  padding: 55px 12px 25px;
   min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text);
   background:
-    radial-gradient(circle at 10% 10%, #172554 0, transparent 30%),
-    radial-gradient(circle at 90% 80%, #312e81 0, transparent 30%),
+    radial-gradient(ellipse at 10% 15%, #581c8745, transparent 38%),
+    radial-gradient(ellipse at 90% 70%, #07598550, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, #4c1d9540, transparent 45%),
     var(--bg);
   background-attachment: fixed;
 }
@@ -55,6 +57,7 @@ h1 {
   background-clip: text;
   color: transparent;
   margin: 20px 0;
+  text-align: center;
 }
 
 h2 {
@@ -168,7 +171,7 @@ input:focus {
 .game-card:hover {
   transform: translateY(-7px);
   border-color: #38bdf8;
-  box-shadow: 0 12px 35px #2563eb33;
+  box-shadow: 0 12px 35px #2563eb55;
 }
 
 .game-icon {
@@ -193,6 +196,8 @@ input:focus {
   border-radius: 22px;
   background: linear-gradient(120deg, #172554, #312e81, #164e63);
   border: 1px solid #475569;
+  box-shadow: 0 0 30px #7c3aed22;
+  text-align: center;
 }
 
 .menu-header p {
@@ -221,32 +226,6 @@ input:focus {
   border-radius: 15px;
 }
 
-@media(max-width: 550px) {
-  body {
-    padding: 12px 10px;
-  }
-
-  .box {
-    padding: 22px 15px;
-  }
-
-  .game-grid {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
-
-  .game-card {
-    min-height: 155px;
-  }
-
-  button {
-    font-size: 18px;
-  }
-
-  p {
-    font-size: 18px;
-  }
-}
 .profile-card {
   margin: 22px 0;
   padding: 22px;
@@ -255,6 +234,7 @@ input:focus {
   border: 1px solid #6366f1;
   cursor: pointer;
   transition: .25s;
+  text-align: center;
 }
 
 .profile-card:hover {
@@ -286,6 +266,7 @@ input:focus {
   background: #17213b;
   border: 1px solid #334155;
   border-radius: 15px;
+  text-align: center;
 }
 
 .profile-stat strong {
@@ -305,9 +286,65 @@ input:focus {
   color: #fff;
   margin: 12px 0;
 }
+
+.auth-buttons {
+  max-width: 850px;
+  margin: 20px auto;
+  display: flex;
+  gap: 12px;
+}
+
+.auth-buttons a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  padding: 15px 10px;
+  border-radius: 15px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  box-shadow: 0 5px 20px #2563eb44;
+}
+
+#xpBar {
+  box-shadow: 0 4px 20px #0008;
+  border-bottom: 1px solid #38bdf855;
+}
+
+@media(max-width: 550px) {
+  body {
+    padding: 55px 10px 20px;
+  }
+
+  .box {
+    padding: 22px 15px;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .game-card {
+    min-height: 155px;
+  }
+
+  button {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  .auth-buttons {
+    flex-direction: column;
+  }
+}
 </style>
 </head>
 <body>
+
 <div class="box" id="app"></div>
 <script>
 const questions=[
@@ -1348,33 +1385,10 @@ window.addXP=function(n){let old=Math.floor(xp/100);xp+=n;localStorage.setItem('
 let xpDone=false;setInterval(()=>{let t=document.body.innerText,m=t.match(/نتيجتك[^\d]*(\d+)\s*من\s*(\d+)/);if(t.includes('خلص الدور')&&m&&!xpDone){xpDone=true;addXP(+m[1]*2>=+m[2]?30:15);}if(!t.includes('خلص الدور'))xpDone=false;},500);
 drawXP();
 </script>
-</body>
+
 <div class="auth-buttons">
-    <a href="login.html">تسجيل الدخول</a>
-    <a href="login.html">إنشاء حساب</a>
+  <a href="login.html">تسجيل الدخول</a>
+  <a href="login.html">إنشاء حساب</a>
 </div>
-
-<style>
-.auth-buttons {
-    text-align: center;
-    margin: 20px;
-}
-
-.auth-buttons a {
-    display: inline-block;
-    background: #6c5ce7;
-    color: white;
-    padding: 12px 22px;
-    margin: 5px;
-    border-radius: 10px;
-    text-decoration: none;
-}
-</style>
+</body>
 </html>
-<script type="module">
-import { getApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-onAuthStateChanged(getAuth(getApp()), user => {
-  if (user) document.querySelector('.auth-buttons').style.display = 'none';
-});
-</script>
