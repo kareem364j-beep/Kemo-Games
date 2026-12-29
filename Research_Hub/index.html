@@ -53,6 +53,18 @@ button.danger{background:#a9344a;color:white}
  display:grid;place-items:center;font-size:22px;margin-bottom:15px;
 }
 .card h3{margin:8px 0}
+.founder-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #087f83, #00d6c9);
+  color: #071426;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  margin: 5px;
+  font-weight: bold;
+  vertical-align: middle;
+  box-shadow: 0 0 12px #00d6c955;
+}
 .card p{color:var(--muted);font-size:13px}
 .read{color:var(--teal);font-weight:bold;font-size:13px}
 .hidden{display:none!important}
@@ -256,7 +268,7 @@ function renderStudents(){
  list.innerHTML = students.map(s=>`
   <article class="card student" data-id="${escapeHTML(s.id)}">
    <div class="avatar">🎓</div>
-   <h3>${escapeHTML(s.name)}</h3>
+   <h3>${escapeHTML(s.name)} ${s.name === "كريم أحمد" ? '<span class="founder-badge">👑 مؤسس وقائد المشروع</span>' : ''}</h3>
    <p>${escapeHTML(s.title)}</p>
    <span class="read">عرض البحث ←</span>
   </article>
