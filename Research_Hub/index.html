@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Hub | بوابة الأبحاث</title>
+<style>
+:root {
+  --bg:#071426;
+  --panel:#10243b;
+  --teal:#00d6c9;
+  --text:#edf6ff;
+  --muted:#9bb1c7;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:22px 7%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #19354c;
+ background:#091a2e;
+}
+.logo{font-size:23px;font-weight:bold;color:var(--teal)}
+button{
+ border:0;border-radius:9px;padding:11px 17px;
+ background:var(--teal);color:#071426;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+button.secondary{background:#203c56;color:white}
+button.danger{background:#a9344a;color:white}
+.container{width:90%;max-width:1050px;margin:45px auto}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:35px;margin-bottom:12px}
+.hero h1 span{color:var(--teal)}
+.hero p{color:var(--muted);line-height:1.8}
+.section-title{margin:35px 0 20px}
+.students{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--panel);border:1px solid #24435c;
+ padding:22px;border-radius:15px;transition:.2s;
+}
+.student{cursor:pointer}
+.card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.avatar{
+ width:48px;height:48px;border-radius:12px;
+ background:#16465a;color:var(--teal);
+ display:grid;place-items:center;font-size:22px;margin-bottom:15px;
+}
+.card h3{margin:8px 0}
+.card p{color:var(--muted);font-size:13px}
+.read{color:var(--teal);font-weight:bold;font-size:13px}
+.hidden{display:none!important}
+.back{margin-bottom:20px}
+.research{
+ background:var(--panel);padding:28px;border-radius:15px;
+ border:1px solid #24435c;line-height:2.1;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.research h2{color:var(--teal)}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0 15px;
+ border:1px solid #31516b;border-radius:9px;
+ background:#091a2e;color:white;font:inherit;
+}
+textarea{min-height:190px;resize:vertical;line-height:1.8}
+label{font-size:14px;color:var(--muted)}
+.modal{
+ position:fixed;inset:0;background:#000b;
+ display:grid;place-items:center;padding:15px;z-index:5;
+}
+.modal-box{
+ width:100%;max-width:440px;background:var(--panel);
+ border:1px solid #31516b;border-radius:15px;padding:25px;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.admin-tools{margin:25px 0}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.notice{color:var(--teal);margin:12px 0}
+@media(max-width:550px){
+ header{padding:16px 5%}
+ .logo{font-size:18px}
+ .container{margin:30px auto}
+ .hero h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ RESEARCH HUB</div>
+ <button class="secondary" id="loginBtn">دخول المسؤول</button>
+</header>
+
+<main class="container">
+ <section id="home">
+  <div class="hero">
+   <h1>بوابة <span>الأبحاث العلمية</span></h1>
+   <p>مرحباً بك في منصة أبحاث الطلاب.<br>
+   اكتشف أعمال الطلاب ومشاريعهم العلمية.</p>
+  </div>
+
+  <div id="adminPanel" class="card admin-tools hidden">
+   <h2>⚙️ لوحة تحكم المسؤول</h2>
+   <p>أنت مسجل الدخول بصفتك مسؤول الموقع.</p>
+   <p style="color:#55e6d0;font-size:18px;font-weight:bold;margin:12px 0;">
+👑 كريم أحمد — المؤسس والقائد التقني للمشروع
+</p>
+   <button id="addBtn">+ إضافة طالب جديد</button>
+   <button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+
+  <h2 class="section-title">👨‍🎓 الباحثون المشاركون</h2>
+  <div class="students" id="students">
+   <p>جاري تحميل الطلاب...</p>
+  </div>
+ </section>
+
+ <section id="researchPage" class="hidden">
+  <button class="secondary back" id="backBtn">← العودة للطلاب</button>
+  <div class="research">
+   <h2 id="researchTitle"></h2>
+   <h3 id="researchStudent"></h3>
+   <div id="researchContent"></div>
+  </div>
+  <div class="actions hidden" id="researchActions">
+   <button id="editCurrent">تعديل البحث</button>
+   <button class="danger" id="deleteCurrent">حذف الطالب</button>
+  </div>
+ </section>
+</main>
+
+<div class="modal hidden" id="loginModal">
+ <div class="modal-box">
+  <h2>🔐 دخول المسؤول</h2>
+  <label>البريد الإلكتروني</label>
+  <input type="email" id="email" placeholder="البريد الإلكتروني">
+  <label>كلمة المرور</label>
+  <input type="password" id="password" placeholder="كلمة المرور">
+  <p id="loginMessage" class="notice"></p>
+  <div class="actions">
+   <button id="submitLogin">دخول</button>
+   <button class="secondary" id="closeLogin">إغلاق</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal hidden" id="editModal">
+ <div class="modal-box">
+  <h2 id="formTitle">إضافة طالب</h2>
+  <label>اسم الطالب</label>
+  <input id="studentName" placeholder="اسم الطالب">
+  <label>عنوان البحث</label>
+  <input id="studentTitle" placeholder="عنوان البحث">
+  <label>محتوى البحث</label>
+  <textarea id="studentContent" placeholder="اكتب البحث هنا..."></textarea>
+  <p id="saveMessage" class="notice"></p>
+  <div class="actions">
+   <button id="saveStudent">حفظ</button>
+   <button class="secondary" id="cancelEdit">إلغاء</button>
+  </div>
+ </div>
+</div>
+
+<footer>Research Hub © 2026 — جميع الحقوق محفوظة</footer>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore, collection, addDoc, updateDoc, deleteDoc,
+ doc, onSnapshot, query, orderBy
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAdV2rlEBjID4UcS0ZpCbrm3XjMO7RudIs",
+ authDomain: "research-hub-e0cf7.firebaseapp.com",
+ projectId: "research-hub-e0cf7",
+ storageBucket: "research-hub-e0cf7.firebasestorage.app",
+ messagingSenderId: "363875371950",
+ appId: "1:363875371950:web:8a5ed2505f6bb4dfab963f"
+};
+
+const ADMIN_UID = "SXi6JQTC8ZdmaKOGdunkhbs6EBx2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let isAdmin = false;
+let currentId = null;
+let students = [];
+let unsubscribe = null;
+
+const $ = id => document.getElementById(id);
+
+function show(id){
+ $("home").classList.toggle("hidden",id !== "home");
+ $("researchPage").classList.toggle("hidden",id !== "research");
+}
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderStudents(){
+ const list = $("students");
+ if(!students.length){
+  list.innerHTML="<p>لا توجد أبحاث منشورة حالياً.</p>";
+  return;
+ }
+ list.innerHTML = students.map(s=>`
+  <article class="card student" data-id="${escapeHTML(s.id)}">
+   <div class="avatar">🎓</div>
+   <h3>${escapeHTML(s.name)}</h3>
+   <p>${escapeHTML(s.title)}</p>
+   <span class="read">عرض البحث ←</span>
+  </article>
+ `).join("");
+
+ list.querySelectorAll("[data-id]").forEach(card=>{
+  card.addEventListener("click",()=>openResearch(card.dataset.id));
+ });
+}
+
+function openResearch(id){
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+ currentId=id;
+ $("researchTitle").textContent=s.title;
+ $("researchStudent").textContent="إعداد الطالب: "+s.name;
+ $("researchContent").textContent=s.content;
+ $("researchActions").classList.toggle("hidden",!isAdmin);
+ show("research");
+}
+
+function openEditor(s=null){
+ if(!isAdmin)return;
+ $("formTitle").textContent=s?"تعديل البحث":"إضافة طالب";
+ $("studentName").value=s?.name||"";
+ $("studentTitle").value=s?.title||"";
+ $("studentContent").value=s?.content||"";
+ $("saveMessage").textContent="";
+ $("editModal").classList.remove("hidden");
+ $("saveStudent").dataset.id=s?.id||"";
+}
+
+function listen(){
+ if(unsubscribe)unsubscribe();
+ unsubscribe=onSnapshot(
+  query(collection(db,"students"),orderBy("createdAt","asc")),
+  snap=>{
+   students=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderStudents();
+   if(currentId && !$("researchPage").classList.contains("hidden")){
+    const updated=students.find(s=>s.id===currentId);
+    if(updated)openResearch(currentId);
+    else show("home");
+   }
+  },
+  error=>{
+   $("students").textContent="تعذر تحميل الأبحاث. راجع قواعد Firestore.";
+   console.error(error);
+  }
+ );
+}
+
+onAuthStateChanged(auth,user=>{
+ isAdmin=!!user && user.uid===ADMIN_UID;
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
+ $("loginBtn").classList.toggle("hidden",isAdmin);
+ $("researchActions").classList.toggle("hidden",!isAdmin);
+ if(user && !isAdmin){
+  signOut(auth);
+  alert("هذا الحساب غير مصرح له بإدارة الموقع.");
+ }
+});
+
+$("loginBtn").onclick=()=> $("loginModal").classList.remove("hidden");
+$("closeLogin").onclick=()=> $("loginModal").classList.add("hidden");
+
+$("submitLogin").onclick=async()=>{
+ $("loginMessage").textContent="";
+ try{
+  const credential=await signInWithEmailAndPassword(
+   auth,$("email").value,$("password").value
+  );
+  if(credential.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   throw new Error("هذا الحساب ليس حساب المسؤول.");
+  }
+  $("loginModal").classList.add("hidden");
+  $("password").value="";
+ }catch(e){
+  $("loginMessage").textContent="تعذر الدخول: "+e.message;
+ }
+};
+
+$("logoutBtn").onclick=()=>signOut(auth);
+$("addBtn").onclick=()=>openEditor();
+$("cancelEdit").onclick=()=> $("editModal").classList.add("hidden");
+
+$("saveStudent").onclick=async()=>{
+ if(!isAdmin)return;
+ const name=$("studentName").value.trim();
+ const title=$("studentTitle").value.trim();
+ const content=$("studentContent").value.trim();
+ if(!name||!title||!content){
+  $("saveMessage").textContent="من فضلك املأ كل البيانات.";
+  return;
+ }
+ const id=$("saveStudent").dataset.id;
+ try{
+  if(id){
+   await updateDoc(doc(db,"students",id),{name,title,content});
+  }else{
+   await addDoc(collection(db,"students"),{
+    name,title,content,createdAt:Date.now()
+   });
+  }
+  $("editModal").classList.add("hidden");
+ }catch(e){
+  $("saveMessage").textContent="حدث خطأ أثناء الحفظ: "+e.message;
+ }
+};
+
+$("editCurrent").onclick=()=>{
+ const s=students.find(x=>x.id===currentId);
+ if(s)openEditor(s);
+};
+
+$("deleteCurrent").onclick=async()=>{
+ if(!isAdmin||!currentId)return;
+ if(!confirm("هل أنت متأكد من حذف هذا الطالب وبحثه؟"))return;
+ try{
+  await deleteDoc(doc(db,"students",currentId));
+  currentId=null;
+  show("home");
+ }catch(e){alert("تعذر الحذف: "+e.message);}
+};
+
+$("backBtn").onclick=()=>show("home");
+
+listen();
+</script>
+</body>
+</html>
